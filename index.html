@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculater</title>
+     <style>
+
+body{
+margin: 0;
+display: flex ;
+justify-content: center;
+align-items: center;
+height: 100%;
+background-color: rgb(65, 63, 63);
+
+}
+#calculator{
+font-family: Arial, sans-serif;
+border-radius: 15px;
+max-width: 500px;
+
+}
+#display{
+width: 100%;
+padding: 20px;
+font-size: 5rem;
+text-align: left;
+border: none;
+background-color:rgb(117, 166, 214);
+color: black;
+text-shadow: 4px 4px 4px  rgb(21, 54, 85);
+
+
+}
+#keys{
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 10px;
+padding: 25px;
+}
+button{
+width: 100px;
+height: 100px;
+border-radius: 50px;
+border: none;
+background-color: rgb(20, 12, 133);
+color : white;
+font-size: 3rem;
+font-weight: bold;
+cursor: pointer;
+box-shadow: 2px 2px 2px 4px rgb(0, 0, 0);
+text-shadow: 4px 4px black;
+}
+button:hover{
+background-color:rgb(22, 5, 255);
+}
+button:active{
+background-color:black;
+}
+.btn{
+background-color:rgb(29, 95, 32);
+}
+.btn:hover{
+background-color:rgb(34, 185, 29);
+}
+.btn:active{
+background-color:black;
+}
+    </style>
+
+</head>
+<body>
+<div id="calculater">
+    <input id="display" readonly>
+    <div id="keys">
+   
+    <button onclick="sci('sin')" id="sin">sin</button>
+    <button onclick="sci('cos')"id="cos">cos</button>
+    <button onclick="sci('tan')"id="tan">tan</button>
+    <button onclick="sci('√')"id="Radical">√</button>
+    <button onclick="sci('x²')"id="Tavan2">x²</button>
+    <button onclick="base()">مبنا</button>
+    <button onclick="sci('ln')"id="in">ln</button>
+    <button onclick="sci('x^y')"id="Tavan">x^y</button>
+    <button onclick="appendToDisplay('+')" class="btn">+</button>
+    <button onclick="appendToDisplay('7')">7</button>
+    <button onclick="appendToDisplay('8')">8</button>
+    <button onclick="appendToDisplay('9')">9</button>
+    <button onclick="appendToDisplay('-')"class="btn">-</button>
+    <button onclick="appendToDisplay('4')">4</button>
+    <button onclick="appendToDisplay('5')">5</button>
+    <button onclick="appendToDisplay('6')">6</button>
+    <button onclick="appendToDisplay('*')"class="btn">*</button>
+    <button onclick="appendToDisplay('1')">1</button>
+    <button onclick="appendToDisplay('2')">2</button>
+    <button onclick="appendToDisplay('3')">3</button>
+    <button onclick="appendToDisplay('/')"class="btn">/</button>
+    <button onclick="appendToDisplay('0')">0</button>
+    <button onclick="appendToDisplay('.')">.</button>
+    <button onclick="calculate()">=</button>
+    <button onclick="clearDisplay()"class="btn">C</button>
+    <button onclick="help()">?</button>
+    </div>
+</div>
+<script>
+    const display = document.getElementById("display");
+   
+function appendToDisplay(input){
+    display.value += input;
+
+}
+function clearDisplay(){
+    display.value = "";
+}
+function calculate(){
+
+    try{
+    display.value = eval(display.value);
+    }
+    catch(error){
+    display.value = "Error";
+    }
+}
+
+let savedNumber = "";
+let isSci = false;
+let whichSci = "";
+
+function sci(btn) {
+    savedNumber = display.value;           
+    whichSci = btn;                      
+    isSci = true;
+    display.value = "";                  
+}
+
+function calculate() {
+    
+    if (isSci) {
+        let num = display.value === "" ? parseFloat(savedNumber) : parseFloat(display.value);
+
+        if (whichSci === "sin") display.value = Math.sin(num * Math.PI / 180);
+        else if (whichSci === "cos") display.value = Math.cos(num * Math.PI / 180);
+        else if (whichSci === "tan") display.value = Math.tan(num * Math.PI / 180);
+        else if (whichSci === "√") display.value = Math.sqrt(num);
+        else if (whichSci === "x²") display.value = num * num;
+        else if (whichSci === "ln") display.value = Math.log(num);
+        else if (whichSci === "x^y") display.value = Math.pow(parseFloat(savedNumber), num);
+
+        isSci = false;
+        return; 
+    }
+
+    
+    try {
+        display.value = eval(display.value.replace(/×/g,'*').replace(/÷/g,'/'));
+    } catch(error) {
+        display.value = "Error";
+    }
+}
+function base(){
+        let n = prompt('عدد:');
+        let f = prompt('مبنا فعلی (مثل 10، 2، 16):');
+        let t = prompt('مبنای مقصد:');
+        if(n && f && t){
+            try{
+                let res = parseInt(n, f).toString(parseInt(t)).toUpperCase();
+                alert(`${n} (مبنا ${f}) = ${res} (مبنا ${t})`);
+            }catch{
+                alert('ورودی اشتباه!');
+            }
+        }
+    }
+ function help(){
+        alert(`
+جمع و ضرب و تقسیم و جمع عدد رو بزنید علامت رو بزنید و عدد بعدی و مساوی.
+ولی برای راحت تر کردن کار شما بقیه متفاوت است.
+مفهومات پیچید(هشت عملیت بالا)خود اون رو بزنید و بعد عدد را وارد کنید.
+مبنا(پایین صفحه)رو روش کلیک کنید و عدد ها را طبق دستور العمل وارد کنید.
+توان: یه عدد رو چند بار در خودش ضرب کردن.
+جزر دو: ریشهٔ دوم، یعنی عددی که مربعش بشه اون عدد.
+مبنا: عدد پایینی که توان روش می‌ره، یا پایهٔ سیستم عددی (مثل ۲، ۱۰، ۱۶).
+سینوس: نسبت ضلع مقابل به وتر در مثلث قائم‌الزاویه.
+کسینوس: نسبت ضلع مجاور به وتر در مثلث قائم‌الزاویه.
+تانژانت: نسبت سینوس به کسینوس (یا مقابل به مجاور).
+لوگاریتم: برعکس توان؛ می‌گه مبنا رو چند بار ضرب کنی تا به عدد برسی.
+ 
+        `);
+    }
+document.getElementById('sin').addEventListener('click', () => alert('محاسبه سینوس عدد مورد نظر را وارد کنید'));
+document.getElementById('cos').addEventListener('click', () => alert('محاسبه کسینوس عدد مورد نظر را وارد کنید'));
+document.getElementById('tan').addEventListener('click', () => alert('محاسبه تانژانت عدد مورد نظر را وارد کنید'));
+document.getElementById('Radical').addEventListener('click', () => alert('محاسبه رادیکال 2 عدد مورد نظر را وارد کنید'));
+document.getElementById('Tavan2').addEventListener('click', () => alert('محاسبه توان 2 عدد مورد نظر را وارد کنید'));
+document.getElementById('in').addEventListener('click', () => alert('محاسبه لگاریتم عدد مورد نظر را وارد کنید'));
+document.getElementById('Tavan').addEventListener('click', () => alert('محاسبه توان عدد را وارد کنید سپس دوباره کلید را فشار دهید و مقدار توان را وارد کنید'));
+
+
+</script>
+
+</body>
+</html>
